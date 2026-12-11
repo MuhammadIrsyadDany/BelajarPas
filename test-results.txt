@@ -1,0 +1,9 @@
+PASS: Visual 8 soal, gate hasil, nama whitespace, tips
+PASS: Auditori 8 soal, gate hasil, nama whitespace, tips
+PASS: Kinestetik 8 soal, gate hasil, nama whitespace, tips
+PASS: Kombinasi Visual & Auditori 8 soal, gate hasil, nama whitespace, tips
+PASS: navigasi kembali menyimpan jawaban; mulai ulang mereset
+Catatan: DOM simulasi Node.js; validasi email HTML, tampilan dan E2E browser belum diuji.
+PASS (Chrome cloud preview): landing CTA membuka soal 1; semua 8 jawaban Visual membawa ke form; form kosong dan email invalid tetap di form; input dummy valid menampilkan Visual 8/8, Auditori 0/8, Kinestetik 0/8 dan tips.
+Tiga screenshot asli: 01-landing.jpg, 02-kuis.jpg, 03-hasil.jpg.
+Uji viewport HP dan seluruh kategori di browser belum dilakukan; kategori dan tie lulus uji logika.
