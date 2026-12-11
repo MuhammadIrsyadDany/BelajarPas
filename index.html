@@ -6,51 +6,67 @@
   <title>BelajarPas — Temukan cara belajarmu</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; background: #f5f7ff; color: #172749; font: 16px/1.6 system-ui, -apple-system, sans-serif; }
-    header, main, footer { max-width: 1080px; margin: auto; padding: 24px; }
-    header { display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-weight: 900; font-size: 24px; color: #4338ca; }
-    .tag { font-size: 13px; color: #575c76; }
-    h1 { font-size: clamp(32px, 5.5vw, 60px); line-height: 1.08; letter-spacing: -1.5px; margin: 16px 0; }
-    h2 { line-height: 1.25; margin-top: 0; }
-    p, li { color: #505d79; }
-    .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 30px; align-items: center; padding: 40px 0; }
-    .pill { display: inline-block; background: #e1e4ff; color: #4338ca; border-radius: 40px; padding: 6px 14px; font-weight: 700; font-size: 13px; }
-    button { font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 12px; padding: 13px 22px; background: #4338ca; color: #fff; transition: background .15s; }
-    button:hover { background: #312e81; }
+    body { margin: 0; background: radial-gradient(circle at top right, #eef1ff 0%, #f7f8fe 45%, #f5f7ff 100%); color: #172749; font: 16px/1.6 system-ui, -apple-system, sans-serif; min-height: 100vh; }
+    header, main, footer { max-width: 1060px; margin: auto; padding: 20px 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e9f7; padding-top: 18px; padding-bottom: 18px; }
+    .brand { font-weight: 900; font-size: 22px; color: #4338ca; letter-spacing: -0.4px; }
+    .tag { font-size: 13px; color: #575c76; font-weight: 500; }
+    h1 { font-size: clamp(30px, 5.2vw, 56px); line-height: 1.08; letter-spacing: -1.3px; margin: 16px 0 14px; color: #111c3a; }
+    h2 { line-height: 1.25; margin-top: 0; color: #111c3a; }
+    h3 { color: #172749; }
+    p, li { color: #4c5875; }
+    .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; padding: 36px 0 40px; }
+    .pill { display: inline-block; background: #e1e4ff; color: #4338ca; border-radius: 40px; padding: 5px 13px; font-weight: 700; font-size: 12px; letter-spacing: 0.3px; }
+    .pill-warn { background: #ffe8e5; color: #b43c2e; }
+    .pill-ok { background: #dff7ec; color: #146c43; }
+    button { font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 12px; padding: 13px 22px; background: #4338ca; color: #fff; transition: background .15s, transform .12s, box-shadow .15s; }
+    button:hover:not(:disabled) { background: #312e81; transform: translateY(-1px); box-shadow: 0 6px 16px #4338ca28; }
     button:disabled { opacity: .45; cursor: not-allowed; }
     button:focus-visible, input:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
-    .panel, .tile { background: #fff; border: 1px solid #dce2f2; border-radius: 22px; padding: 28px; box-shadow: 0 12px 32px #243b6410; }
-    .illustration { background: #252070; color: #fff; border-radius: 30px; padding: 32px; }
-    .illustration p { color: #e1e4ff; }
-    .mini { background: #ffffff15; padding: 14px 16px; border-radius: 12px; margin: 10px 0; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0 32px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 12px 0 36px; }
-    .tile h3 { margin: 8px 0; }
-    .list { padding-left: 20px; margin: 12px 0 0; }
-    .list li { margin: 8px 0; }
-    .cta { text-align: center; background: #e6e8ff; padding: 36px 24px; border-radius: 22px; margin-top: 28px; }
-    .screen { max-width: 720px; margin: 20px auto; }
-    .progress { background: #e2e5f5; height: 10px; border-radius: 20px; overflow: hidden; margin-top: 14px; }
-    .progress span { display: block; background: #4338ca; height: 100%; transition: width .2s; }
-    .option { display: block; text-align: left; width: 100%; background: #fff; color: #172749; border: 2px solid #dce2f2; margin: 12px 0; }
-    .option:hover, .option[aria-pressed=true] { background: #eeeefe; color: #312e81; border-color: #4338ca; }
+    .panel, .tile { background: #fff; border: 1px solid #dfe5f5; border-radius: 22px; padding: 26px; box-shadow: 0 10px 28px #243b640d; }
+    .illustration { background: linear-gradient(145deg, #2c2580 0%, #1d1858 100%); color: #fff; border-radius: 26px; padding: 28px; box-shadow: 0 18px 40px #1e195c26; }
+    .illustration h2 { color: #fff; margin: 14px 0 16px; font-size: 24px; }
+    .illustration .pill { background: #ffffff20; color: #e5e8ff; }
+    .illustration p { color: #d8ddff; font-size: 14px; margin: 16px 0 0; }
+    .mini { background: #ffffff14; border: 1px solid #ffffff1c; padding: 13px 15px; border-radius: 12px; margin: 10px 0; font-size: 15px; }
+    .section-title { margin: 8px 0 16px; font-size: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 16px 0 36px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 8px 0 36px; }
+    .tile h3 { margin: 10px 0 8px; font-size: 19px; }
+    .tile p { margin: 0; font-size: 15px; }
+    .list { padding-left: 18px; margin: 10px 0 0; }
+    .list li { margin: 8px 0; font-size: 15px; }
+    .cta { text-align: center; background: linear-gradient(135deg, #e7e9ff 0%, #f0f2ff 100%); border: 1px solid #d5dcff; padding: 36px 24px; border-radius: 24px; margin-top: 12px; }
+    .cta p { margin: 0 0 20px; }
+    .screen { max-width: 680px; margin: 24px auto; padding: 32px; }
+    .progress { background: #e6e9f7; height: 9px; border-radius: 20px; overflow: hidden; margin-top: 14px; }
+    .progress span { display: block; background: linear-gradient(90deg, #4338ca, #6366f1); height: 100%; transition: width .22s ease; }
+    #question { margin: 20px 0 18px; font-size: 22px; }
+    .option { display: block; text-align: left; width: 100%; background: #fff; color: #172749; border: 2px solid #dfe5f5; margin: 10px 0; padding: 14px 18px; font-weight: 600; }
+    .option:hover:not(:disabled), .option[aria-pressed=true] { background: #eef0ff; color: #312e81; border-color: #4338ca; transform: none; box-shadow: 0 4px 12px #4338ca14; }
     .controls { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-    .secondary { background: #e6e8ff; color: #312e81; }
-    .secondary:hover { background: #d5d9ff; }
-    label { display: block; font-weight: 700; margin: 16px 0 5px; }
-    input { width: 100%; font: inherit; padding: 12px; border: 1px solid #9ba8c4; border-radius: 10px; }
-    .bar { height: 14px; background: #e2e5f5; border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
-    .bar span { display: block; height: 100%; background: #4338ca; }
-    .desc { margin: 6px 0 8px; font-size: 15px; }
+    .secondary { background: #e8ebff; color: #312e81; }
+    .secondary:hover:not(:disabled) { background: #d8ddff; box-shadow: none; }
+    label { display: block; font-weight: 700; margin: 16px 0 6px; font-size: 15px; }
+    input { width: 100%; font: inherit; padding: 12px 14px; border: 1.5px solid #c3cce4; border-radius: 10px; background: #fbfcff; }
+    input:focus { border-color: #4338ca; background: #fff; }
+    .score-label { margin: 14px 0 6px; font-weight: 600; color: #172749; font-size: 15px; }
+    .bar { height: 12px; background: #e6e9f7; border-radius: 12px; overflow: hidden; }
+    .bar span { display: block; height: 100%; background: linear-gradient(90deg, #4338ca, #6366f1); border-radius: 12px; }
+    .tip-card { background: #f8f9ff; border: 1px solid #e1e6f6; border-radius: 14px; padding: 16px 18px; margin: 12px 0; }
+    .tip-card strong { color: #312e81; font-size: 16px; }
+    .tip-card ul { margin: 8px 0 0; padding-left: 18px; }
+    .tip-card li { margin: 6px 0; font-size: 15px; }
+    .desc { margin: 6px 0 8px; font-size: 14px; color: #4c5875; }
+    .disclaimer { display: block; margin-top: 18px; padding: 12px 14px; background: #f5f7ff; border-radius: 10px; line-height: 1.5; }
     small { color: #505d79; }
-    footer { text-align: center; font-size: 13px; color: #505d79; }
+    footer { text-align: center; font-size: 13px; color: #5c6884; padding-top: 12px; padding-bottom: 28px; }
     [hidden] { display: none !important; }
     @media (max-width: 650px) {
       header, main, footer { padding: 16px; }
-      .hero, .grid, .grid-2 { grid-template-columns: 1fr; }
-      .hero { padding: 16px 0 24px; }
-      .panel, .tile { padding: 20px; }
+      .hero, .grid, .grid-2 { grid-template-columns: 1fr; gap: 16px; }
+      .hero { padding: 12px 0 24px; }
+      .panel, .tile, .screen { padding: 20px; }
       .tag { display: none; }
       .illustration { padding: 22px; }
       .controls button { flex: 1 1 auto; }
@@ -85,7 +101,7 @@
 
       <div class="grid-2">
         <article class="tile">
-          <span class="pill">MASALAH UMUM</span>
+          <span class="pill pill-warn">MASALAH UMUM</span>
           <h3>Kenapa belajar sering terasa berat?</h3>
           <ul class="list">
             <li>Membaca catatan berulang kali, tetapi materi cepat lupa saat ujian atau kuis.</li>
@@ -94,7 +110,7 @@
           </ul>
         </article>
         <article class="tile">
-          <span class="pill">MANFAAT BELAJARPAS</span>
+          <span class="pill pill-ok">MANFAAT BELAJARPAS</span>
           <h3>Apa yang kamu dapatkan?</h3>
           <ul class="list">
             <li>Gambaran kecenderungan gaya belajarmu: Visual, Auditori, Kinestetik, atau kombinasi.</li>
@@ -104,7 +120,7 @@
         </article>
       </div>
 
-      <h2>Cara kerjanya</h2>
+      <h2 class="section-title">Cara kerjanya</h2>
       <div class="grid">
         <article class="tile">
           <span class="pill">01</span>
@@ -162,9 +178,9 @@
       <h2 id="resultTitle" tabindex="-1"></h2>
       <p id="greeting"></p>
       <div id="scores"></div>
-      <h3>Tips yang bisa kamu coba</h3>
-      <div id="tips"></div>
-      <p><small>Kuis ini bukan tes psikologis atau diagnosis. Preferensi dapat berubah; kombinasikan strategi dan latihan mengingat aktif.</small></p>
+      <h3 style="margin-top:24px">Tips yang bisa kamu coba</h3>
+      <div id="tips" class="tip-card"></div>
+      <small class="disclaimer">Kuis ini bukan tes psikologis atau diagnosis. Preferensi dapat berubah; kombinasikan strategi dan latihan mengingat aktif.</small>
       <div class="controls">
         <button id="restart">Ulangi kuis</button>
         <button id="home" class="secondary">Ke beranda</button>
@@ -247,6 +263,7 @@ $('lead').onsubmit=e=>{
   $('scores').replaceChildren();
   score.forEach((x,k)=>{
     let p=document.createElement('p');
+    p.className='score-label';
     p.textContent=cats[k]+' — '+x+'/8';
     let bar=document.createElement('div');
     bar.className='bar';
@@ -256,9 +273,10 @@ $('lead').onsubmit=e=>{
     $('scores').append(p,bar);
   });
   $('tips').replaceChildren();
-  wins.forEach(k=>{
+  wins.forEach((k,idx)=>{
     let h=document.createElement('strong');
     h.textContent=cats[k];
+    if(idx>0)h.style.marginTop='14px',h.style.display='block';
     let d=document.createElement('p');
     d.className='desc';
     d.textContent=descs[k];
