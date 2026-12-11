@@ -3,7 +3,6 @@ PASS: Auditori 8 soal, gate hasil, nama whitespace, tips
 PASS: Kinestetik 8 soal, gate hasil, nama whitespace, tips
 PASS: Kombinasi Visual & Auditori 8 soal, gate hasil, nama whitespace, tips
 PASS: navigasi kembali menyimpan jawaban; mulai ulang mereset
-Catatan: DOM simulasi Node.js; validasi email HTML, tampilan dan E2E browser belum diuji.
-PASS (Chrome cloud preview): landing CTA membuka soal 1; semua 8 jawaban Visual membawa ke form; form kosong dan email invalid tetap di form; input dummy valid menampilkan Visual 8/8, Auditori 0/8, Kinestetik 0/8 dan tips.
-Tiga screenshot asli: 01-landing.jpg, 02-kuis.jpg, 03-hasil.jpg.
-Uji viewport HP dan seluruh kategori di browser belum dilakukan; kategori dan tie lulus uji logika.
+PASS (Headless Chrome E2E): desktop 1280px landing, 8 soal, validasi form kosong & email invalid (a@b), hasil Visual 8/8, deskripsi & tips, serta simulasi tracking UTM & event (PageView, ViewContent, Lead, CompleteRegistration).
+PASS (Headless Chrome E2E): mobile 390x844 tanpa horizontal overflow di landing maupun kuis.
+Screenshot terbaru: 01-landing.png, 02-kuis.png, 03-hasil.png, 04-mobile-landing.png.
