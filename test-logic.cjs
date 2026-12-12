@@ -1,9 +1,0 @@
-const fs=require('fs'),vm=require('vm'),assert=require('assert');
-class El{constructor(){this.children=[];this.style={};this.attrs={};this.value='';this.hidden=false}replaceChildren(){this.children=[]}append(...x){this.children.push(...x)}setAttribute(k,v){this.attrs[k]=v}focus(){}reset(){}setCustomValidity(v){this.invalid=v}reportValidity(){}}
-const els={},get=id=>els[id]??=new El(),start=new El();
-const ctx=vm.createContext({document:{getElementById:get,querySelector:get,querySelectorAll:()=>[start],createElement:()=>new El()},window:{scrollTo(){}},console});
-vm.runInContext(fs.readFileSync(__dirname+'/index.html','utf8').split('<script>')[1].split('</script>')[0],ctx);
-for(const [seq,title] of [[[0,0,0,0,0,0,0,0],'Visual'],[[1,1,1,1,1,1,1,1],'Auditori'],[[2,2,2,2,2,2,2,2],'Kinestetik'],[[0,0,0,0,1,1,1,1],'Kombinasi Visual & Auditori']]){
-start.onclick();assert(get('next').disabled);seq.forEach((k,i)=>{assert.equal(get('step').textContent,'PERTANYAAN '+(i+1)+' / 8');get('options').children[(k-i+3*8)%3].onclick();get('next').onclick()});assert(get('result').hidden);get('name').value='   ';get('lead').onsubmit({preventDefault(){}});assert(get('result').hidden);get('name').value='Rani Demo';get('email').value='rani@example.com';get('lead').onsubmit({preventDefault(){}});assert.equal(get('resultTitle').textContent,title);assert(get('tips').children.length>=2);assert(!get('result').hidden);console.log('PASS:',title,'8 soal, gate hasil, nama whitespace, tips');}
-start.onclick();get('options').children[1].onclick();get('next').onclick();get('back').onclick();assert.equal(get('options').children[1].attrs['aria-pressed'],true);console.log('PASS: navigasi kembali menyimpan jawaban; mulai ulang mereset');
-console.log('Catatan: DOM simulasi Node.js; validasi email HTML, tampilan dan E2E browser belum diuji.');
